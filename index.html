@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💖</title>
+
+<style>
+input{
+    padding:10px;
+    width:80%;
+    border-radius:20px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+img:hover{
+    transform:scale(1.05);
+    transition:0.3s;
+}
+body{
+    background:#ffe6ea;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+}
+#extra{
+    font-size:14px;
+    color:#ff4d6d;
+    margin-top:5px;
+}
+
+.card{
+    background:white;
+    margin:40px auto;
+    padding:20px;
+    width:90%;
+    max-width:350px;
+    border-radius:20px;
+    position:relative;
+    z-index:2;
+}
+
+img{
+    width:65%;
+    display:block;
+    margin:20px auto;
+    cursor:pointer;
+    padding:10px;
+    background:
+        radial-gradient(circle at top left, #ff4d6d 30%, transparent 31%),
+        radial-gradient(circle at top right, #ff4d6d 30%, transparent 31%),
+        linear-gradient(#ff4d6d, #ff4d6d);
+    background-size:
+        50% 50%,
+        50% 50%,
+        100% 60%;
+    background-position:
+        left top,
+        right top,
+        bottom center;
+    background-repeat:no-repeat;
+    border-radius:20px;
+}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    font-size:16px;
+    margin:8px;
+    cursor:pointer;
+}
+
+#letter{
+    display:none;
+    margin-top:15px;
+    background:#fff0f3;
+    padding:15px;
+    border-radius:15px;
+}
+
+/* หัวใจลอย */
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+    <div id="lock" class="card">
+    <h2>🔐 ใส่รหัสผ่าน</h2>
+    <input type="password" id="pass" placeholder="รหัสลับของเรา 💕">
+    <br><br>
+    <button onclick="checkPass()">เข้าเว็บ</button>
+</div>
+
+
+
+<!-- เพลง -->
+<audio id="bgm" loop>
+    <source src="music/love.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div id="main" style="display:none;">
+    <div class="card">
+<h2>💌 Happy Valentine Pao 💌</h2>
+
+<img src="img/love.jpg.jpg" onclick="alert('รูปน่ารักมากค้าบจริงนะค้าบ อย่าบอกหน้าหีโกรธแน่ 💕')">
+
+<p id="days"></p>
+<p id="extra"></p>
+
+<button onclick="playMusic()">🎵 จิ้มดูสิ</button>
+<button onclick="surprise()">🎁 กดดูเจอชิฟูแน่</button>
+<button onclick="showLetter()">💌 จิ้มดูเค้าเสียว</button>
+
+<div id="letter">
+<p>
+อ๊าาเสียว หยอกค้าบบ  
+ขอบคุณที่เปายังอยู่กับเค้า อยู่กับเค้าไปนานๆแสนนานตลอดไป เย่  
+รักเปานะ 💖
+</p>
+</div>
+
+</div>
+
+<script>
+    function checkPass(){
+    const correct = "300468";
+    const user = document.getElementById("pass").value;
+
+    if(user === correct){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("main").style.display="block";
+    }else{
+        alert("รหัสไม่ถูกนะค้าบ 💔");
+    }
+}
+// เล่นเพลง
+function playMusic(){
+    document.getElementById("bgm").play();
+}
+
+// นับวันคบ
+const start = new Date("2025-04-30"); // 👈 เปลี่ยนวันครบรอบ
+const today = new Date();
+const diff = Math.floor((today - start)/(1000*60*60*24));
+document.getElementById("days").innerHTML =
+"💞 เราคบกันมาแล้ว " + diff + " วัน 💞";
+
+document.getElementById("extra").innerHTML =
+"ไม่ได้หรูหราอะไรแต่เค้าทำด้วยใจนะค้าบ"
+
+// เซอร์ไพรส์
+function surprise(){
+    const msg = [
+        "หยอกค้าบ หยอกตาก เอ้ย รักเปาที่สุดในโลกค้าบ (แต่ก็อยากดอกโตนจริงๆกี่ดอกดีค้าบ) 💖"
+    ];
+    alert(msg[Math.floor(Math.random()*msg.length)]);
+}
+
+// จดหมาย
+function showLetter(){
+    document.getElementById("letter").style.display="block";
+}
+
+// หัวใจลอย
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.top="100vh";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+},500);
+</script>
+
+
+</body>
+</html>
